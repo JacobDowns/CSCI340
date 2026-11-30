@@ -40,6 +40,10 @@ Labs and activities are short exercises that make the course ideas concrete. Eac
 
 - [Activity 7 — Normalization](week-12-normalization-practice.qmd): test dependencies in sample rows, check 2NF and 3NF in abstract schemas, and revise a workshop registration database. Includes a Word worksheet with space for answers and a final 1NF check.
 
+## Week 15
+
+- [Activity 9 — Aggregation, windows, and NULL](week-15-aggregation-window-review.qmd): work together as a class, starting with one overall aggregate result, adding groups, and then tracing running totals and window frames with missing measurements.
+
 ## Project workdays
 
 - [Project milestone 1 — Database purpose and ER design](../projects/er-design-checkpoint.qmd): finish your group's ER model and briefly describe its purpose, entities, relationships, and cardinalities. This is a graded project checkpoint with a 50-point rubric and instructor feedback.

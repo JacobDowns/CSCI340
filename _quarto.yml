@@ -141,6 +141,9 @@ website:
           - section: Week 13
             contents:
               - activities/week-13-project-design-to-ddl.qmd
+          - section: Week 15
+            contents:
+              - activities/week-15-aggregation-window-review.qmd
       - section: Assignments
         contents:
           - assignments/index.qmd

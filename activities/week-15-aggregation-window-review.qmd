@@ -1,0 +1,171 @@
+---
+title: "Activity 9 — Aggregation, windows, and NULL"
+subtitle: "Build a summary, then follow individual rows"
+description: "An instructor-led review of NULL behavior, ungrouped and grouped aggregates, FILTER, HAVING, running totals, and window frames."
+toc: true
+toc-depth: 2
+---
+
+Work through these questions together as a class. Predict the results before evaluating each query, and explain which input rows contribute to each value. All queries use PostgreSQL syntax.
+
+## Reference data
+
+`meter_reading(meter_id, observed_on, kwh)` records one daily report for one meter. The pair `(meter_id, observed_on)` is the primary key. `kwh` is a nullable numeric measurement; the ID and date are required. A `NULL` measurement means **not reported**. A date with no row has no report. All dates below are in 2026.
+
+| meter_id | observed_on | kwh |
+|:---|:---|---:|
+| M1 | Nov 1 | 8 |
+| M1 | Nov 2 | `NULL` |
+| M1 | Nov 4 | 12 |
+| M1 | Nov 8 | 10 |
+| M2 | Nov 1 | `NULL` |
+| M2 | Nov 3 | 6 |
+| M2 | Nov 4 | 4 |
+| M2 | Nov 8 | `NULL` |
+| M3 | Nov 2 | `NULL` |
+| M3 | Nov 5 | `NULL` |
+
+## Round 1 — Find missing measurements
+
+1. How many report rows have a missing `kwh` value?
+2. Which rows would the following query return? Explain why.
+
+```sql
+SELECT meter_id, observed_on, kwh
+FROM meter_reading
+WHERE kwh = NULL
+ORDER BY meter_id, observed_on;
+```
+
+3. Change the predicate to find the missing measurements.
+4. Does a missing measurement tell us that the meter recorded zero kwh?
+
+## Round 2 — Start with one summary
+
+### Step 1 — Aggregate the whole table
+
+Analyze this complete query:
+
+```sql
+SELECT COUNT(*) AS report_days,
+       COUNT(kwh) AS measured_days,
+       SUM(kwh) AS total_kwh,
+       AVG(kwh) AS mean_kwh
+FROM meter_reading;
+```
+
+1. How many result rows does it return?
+2. Predict the value of each output column.
+3. Which input rows contribute to each aggregate? What is the denominator used by `AVG(kwh)`?
+
+### Step 2 — Add a group for each meter
+
+Now analyze this query. The aggregates are the same; we have added `meter_id` to `SELECT` and introduced `GROUP BY`.
+
+```sql
+SELECT meter_id,
+       COUNT(*) AS report_days,
+       COUNT(kwh) AS measured_days,
+       SUM(kwh) AS total_kwh,
+       AVG(kwh) AS mean_kwh
+FROM meter_reading
+GROUP BY meter_id
+ORDER BY meter_id;
+```
+
+1. How many result rows does it return now? What does one result row represent?
+2. Predict all five output columns for each meter.
+3. For M3, what do `COUNT(kwh)`, `SUM(kwh)`, and `AVG(kwh)` return when every measurement is `NULL`?
+
+### Step 3 — Decide what a missing value should mean
+
+Compare the following expressions for M1:
+
+```sql
+SELECT AVG(kwh) AS measured_only,
+       AVG(COALESCE(kwh, 0)) AS missing_as_zero
+FROM meter_reading
+WHERE meter_id = 'M1';
+```
+
+1. Predict both values. Which expression answers “What was the average measured reading?”
+2. If we use `COALESCE(SUM(kwh), 0)` for M3, what is displayed? What information could that value hide?
+
+## Round 3 — Build a grouped query
+
+Build a query in stages. Return one row per meter with:
+
+- `meter_id`;
+- the number of report rows, named `report_days`;
+- the number of non-NULL measurements, named `measured_days`;
+- the number of measurements at least 10 kwh, named `high_days`.
+
+First write the grouped query for all meters. Then keep only meters with at least three reports and sort by `meter_id`.
+
+Discuss:
+
+1. Which clause filters the completed groups?
+2. How can `FILTER` limit the input to `high_days` while keeping the other counts unchanged?
+3. What would happen to the other counts if we added `WHERE kwh >= 10` before grouping instead?
+4. Predict the final result for the reference data.
+
+## Round 4 — Follow each recorded row
+
+Focus on M1:
+
+| meter_id | observed_on | kwh |
+|:---|:---|---:|
+| M1 | Nov 1 | 8 |
+| M1 | Nov 2 | `NULL` |
+| M1 | Nov 4 | 12 |
+| M1 | Nov 8 | 10 |
+
+Analyze the complete query below:
+
+```sql
+SELECT meter_id, observed_on, kwh,
+       LAG(kwh) OVER (
+           PARTITION BY meter_id ORDER BY observed_on
+       ) AS previous_kwh,
+       SUM(kwh) OVER (
+           PARTITION BY meter_id ORDER BY observed_on
+           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS running_kwh
+FROM meter_reading
+ORDER BY meter_id, observed_on;
+```
+
+1. Predict `previous_kwh` and `running_kwh` for the four M1 rows.
+2. Give two reasons that `LAG(kwh)` can return `NULL`.
+3. What happens to the running sum at M1's Nov 2 row?
+4. How many rows does the complete query return across all meters? How does this compare with the grouped query in Round 2?
+5. What work does `PARTITION BY` do? How does the window `ORDER BY` differ from the final `ORDER BY`?
+
+## Round 5 — Recorded rows or elapsed days
+
+Compare these two window sums:
+
+```sql
+SELECT meter_id, observed_on, kwh,
+       SUM(kwh) OVER (
+           PARTITION BY meter_id ORDER BY observed_on
+           ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+       ) AS last_three_reports,
+       SUM(kwh) OVER (
+           PARTITION BY meter_id ORDER BY observed_on
+           RANGE BETWEEN INTERVAL '2 days' PRECEDING AND CURRENT ROW
+       ) AS recent_calendar_total
+FROM meter_reading
+ORDER BY meter_id, observed_on;
+```
+
+1. For M1 on Nov 8, which dates enter each frame, and what is each sum?
+2. Write one window expression for the average of the current and previous recorded `kwh` within each meter.
+3. What is that average for M1 on Nov 4? Explain how the `NULL` measurement affects the result.
+
+**If time:** Use a CTE to calculate that rolling average, then keep only rows whose calculated average is at least 10. Sort by meter and date.
+
+## References
+
+- [Summarizing rows with SQL](../lectures/week-10-aggregation-ctes-views.qmd)
+- [Follow a time series with window functions](../lectures/week-11-window-functions.qmd)

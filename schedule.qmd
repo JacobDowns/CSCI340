@@ -105,6 +105,8 @@ Introduce pages, records, table scans, and the basic idea of a B-tree index. Ins
 
 ### Week 15 (November 30-December 4) - Storage and indexes, part 2; integration and review
 
+Use [Activity 9 — Aggregation, windows, and NULL](activities/week-15-aggregation-window-review.qmd) for an instructor-led review, progressing from ungrouped aggregates to grouped queries and window functions.
+
 Use PostgreSQL `EXPLAIN` to compare scans before and after adding an index, including when an index is not useful. Reserve time for project integration and final review. Analytical file formats or spatial examples can be revisited if time permits.
 
 ## Final examination
