@@ -19,6 +19,7 @@ project:
     - "projects/final-project-assignment.docx"
     - "study-guides/csci340-midterm-study-guide.pdf"
     - "study-guides/csci340-midterm-study-guide.docx"
+    - "study-guides/csci340-exam-2-study-guide.pdf"
     - "review-game/game.css"
     - "review-game/game.js"
   render:

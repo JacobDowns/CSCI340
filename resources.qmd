@@ -6,6 +6,7 @@ subtitle: "Primary references for the course toolchain and curriculum"
 ## Course quick references
 
 - [Midterm study guide](midterm-study-guide.qmd) — topic checklist, key definitions, and syntax references, available as PDF and Word downloads.
+- [Exam 2 study guide (PDF)](study-guides/csci340-exam-2-study-guide.pdf) — topic checklist and quick references for aggregation, window functions, normalization, storage, and indexes.
 - [CREATE TABLE and ALTER TABLE cheat sheet](lectures/sql-table-syntax-cheat-sheet.qmd) — PostgreSQL syntax for table definitions, keys, constraints, and schema changes.
 
 ## Curriculum and foundations
