@@ -1,0 +1,28 @@
+---
+title: "Exam 2 study guide"
+subtitle: "CSCI 340 Database Design"
+description: "A topic checklist and quick reference for aggregation, window functions, normalization, storage, and indexes."
+toc: false
+---
+
+Use this guide to review the topics that are fair game for Exam 2. It includes a topic checklist and quick references for definitions and PostgreSQL syntax, emphasizing material since the first exam.
+
+[Download the study guide (PDF)](study-guides/csci340-exam-2-study-guide.pdf){.btn .btn-primary download="csci340-exam-2-study-guide.pdf"}
+
+[Download the study guide (Word)](study-guides/csci340-exam-2-study-guide.docx){.btn .btn-outline-primary download="csci340-exam-2-study-guide.docx"}
+
+## Exam format
+
+The exam is **50 minutes** and **60 points**, with multiple-choice questions, short answers, SQL, and a design question. You may use **one standard letter-size sheet of notes, front and back**, for syntax or definitions.
+
+## Topics
+
+- Aggregates, grouping, `WHERE`, `HAVING`, `FILTER`, and the behavior of `NULL` values.
+- CTEs and views: naming an intermediate result and saving a reusable query definition.
+- Window functions: partitions, ordering, running totals, rolling averages, `LAG`, and recorded rows versus elapsed time.
+- Functional dependencies and normalization: understanding definitions, recognizing anomalies, and organizing facts into appropriate relations with primary and foreign keys.
+- Storage and indexes: heap pages and tuple locations, the purpose of an index, and the queries for which an index can be useful.
+
+Earlier knowledge of keys, joins, and basic SQL supports these topics. Transactions and `EXPLAIN` plans are outside this exam's scope.
+
+For class practice, use [Activity 9 — Aggregation, windows, and NULL](activities/week-15-aggregation-window-review.qmd). See Canvas for exam announcements and the [course schedule](schedule.qmd) for the review week.

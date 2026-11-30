@@ -20,6 +20,7 @@ project:
     - "study-guides/csci340-midterm-study-guide.pdf"
     - "study-guides/csci340-midterm-study-guide.docx"
     - "study-guides/csci340-exam-2-study-guide.pdf"
+    - "study-guides/csci340-exam-2-study-guide.docx"
     - "review-game/game.css"
     - "review-game/game.js"
   render:
@@ -27,6 +28,7 @@ project:
     - "schedule.qmd"
     - "resources.qmd"
     - "midterm-study-guide.qmd"
+    - "exam-2-study-guide.qmd"
     - "midterm-review-jeopardy.qmd"
     - "activities/*.qmd"
     - "lectures/*.qmd"
@@ -66,6 +68,7 @@ website:
           - schedule.qmd
           - resources.qmd
           - midterm-study-guide.qmd
+          - exam-2-study-guide.qmd
           - midterm-review-jeopardy.qmd
       - section: Lectures
         contents:

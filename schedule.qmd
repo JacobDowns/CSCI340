@@ -107,7 +107,7 @@ Introduce pages, records, table scans, and the basic idea of a B-tree index. Ins
 
 Use [Activity 9 — Aggregation, windows, and NULL](activities/week-15-aggregation-window-review.qmd) for an instructor-led review, progressing from ungrouped aggregates to grouped queries and window functions.
 
-Download the [Exam 2 study guide (PDF)](study-guides/csci340-exam-2-study-guide.pdf) for the topic checklist and quick references. The exam is 50 minutes and 60 points; one standard letter-size sheet of notes, front and back, is permitted.
+The [Exam 2 study guide](exam-2-study-guide.qmd) provides the topic checklist and quick references, with PDF and Word downloads. The exam is 50 minutes and 60 points; one standard letter-size sheet of notes, front and back, is permitted.
 
 Use PostgreSQL `EXPLAIN` to compare scans before and after adding an index, including when an index is not useful. Reserve time for project integration and final review. Analytical file formats or spatial examples can be revisited if time permits.
 
