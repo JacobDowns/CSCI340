@@ -1,7 +1,7 @@
 ---
 title: "Activity 9 — Aggregation, windows, and NULL"
 subtitle: "Build a summary, then follow individual rows"
-description: "An instructor-led review of NULL behavior, ungrouped and grouped aggregates, FILTER, HAVING, running totals, and window frames."
+description: "An instructor-led review of NULL behavior, aggregation, window functions, and practical checks of normalization definitions."
 toc: true
 toc-depth: 2
 ---
@@ -165,7 +165,51 @@ ORDER BY meter_id, observed_on;
 
 **If time:** Use a CTE to calculate that rolling average, then keep only rows whose calculated average is at least 10. Sort by meter and date.
 
+## Round 6 — Check normalization definitions
+
+Use the definitions in [Putting each fact in the right table](../lectures/week-12-normalization.qmd) as a reference. Explain which part of a definition supports each answer. These short examples use separate schemas from the meter readings above.
+
+### Step 1 — What does a dependency claim?
+
+Consider these rows of `device_location(device_id, room_id)`:
+
+| device_id | room_id |
+|:---|:---|
+| D1 | R1 |
+| D2 | R1 |
+| D3 | R2 |
+
+1. Does `room_id → device_id` hold in this instance? Identify two rows that support your answer. What would the dependency require of rows that agree on `room_id`?
+2. The displayed device IDs are distinct. Is that enough to establish `device_id → room_id` as a rule for **every valid database state**? What additional information would you need?
+
+### Step 2 — Check 2NF
+
+A club records one signup per member–event pair:
+
+```text
+signup(member_id, event_id, member_name, signed_up_on)
+```
+
+Assume all values are atomic and required. The **only candidate key** is `(member_id, event_id)`. A member may sign up for many events, and each event may have many members. Each member ID determines one member name; names need not be unique. `signed_up_on` describes that particular member–event signup.
+
+1. Which attributes are prime, and which are non-prime?
+2. Is `signup` in 2NF? Identify a dependency and check it against the definition. How could you split the relation so that the member name is stored once per member? State the primary keys; no SQL is needed.
+
+### Step 3 — Check 3NF
+
+A library stores:
+
+```text
+book(book_id, publisher_id, publisher_name)
+```
+
+Assume all values are atomic and required. The **only candidate key** is `book_id`. Each book has one publisher; many books may share a publisher. Each publisher ID determines one publisher name, but names need not be unique.
+
+1. A classmate says, “The only candidate key has one attribute, so this table must be in 3NF.” Is the table in 2NF? Is it in 3NF? Explain the difference.
+2. Apply the 3NF definition to `publisher_id → publisher_name`: is the left side a superkey, or is the right side prime? How could you split the relation to store each publisher name once? State the primary keys and the foreign key; no SQL is needed.
+
 ## References
 
 - [Summarizing rows with SQL](../lectures/week-10-aggregation-ctes-views.qmd)
 - [Follow a time series with window functions](../lectures/week-11-window-functions.qmd)
+- [Putting each fact in the right table](../lectures/week-12-normalization.qmd)

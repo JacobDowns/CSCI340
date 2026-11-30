@@ -42,7 +42,7 @@ Labs and activities are short exercises that make the course ideas concrete. Eac
 
 ## Week 15
 
-- [Activity 9 — Aggregation, windows, and NULL](week-15-aggregation-window-review.qmd): work together as a class, starting with one overall aggregate result, adding groups, and then tracing running totals and window frames with missing measurements.
+- [Activity 9 — Aggregation, windows, and NULL](week-15-aggregation-window-review.qmd): work together as a class, starting with one overall aggregate result, adding groups, and then tracing running totals and window frames with missing measurements. An additional round checks functional dependencies, 2NF, and 3NF with practical examples.
 
 ## Project workdays
 
