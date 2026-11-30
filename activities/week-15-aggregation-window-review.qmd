@@ -167,9 +167,13 @@ ORDER BY meter_id, observed_on;
 
 ## Round 6 — Check normalization definitions
 
-Use the definitions in [Putting each fact in the right table](../lectures/week-12-normalization.qmd) as a reference. Explain which part of a definition supports each answer. These short examples use separate schemas from the meter readings above.
+Use the definitions below and [Putting each fact in the right table](../lectures/week-12-normalization.qmd) as references. Explain which part of a definition supports each answer. These short examples use separate schemas from the meter readings above.
 
-### Step 1 — What does a dependency claim?
+### Step 1 — Why normalize?
+
+1. What is the goal of normalization? If a member's name is stored again for every event they sign up for, what could go wrong when we update, insert, or delete data? Give at least one concrete example.
+
+### Step 2 — What does a dependency claim?
 
 Consider these rows of `device_location(device_id, room_id)`:
 
@@ -182,7 +186,15 @@ Consider these rows of `device_location(device_id, room_id)`:
 1. Does `room_id → device_id` hold in this instance? Identify two rows that support your answer. What would the dependency require of rows that agree on `room_id`?
 2. The displayed device IDs are distinct. Is that enough to establish `device_id → room_id` as a rule for **every valid database state**? What additional information would you need?
 
-### Step 2 — Check 2NF
+### Step 3 — Check 2NF
+
+::: {.callout-note}
+## Definition: Second normal form (2NF)
+
+A relation is in **2NF** when it is in 1NF and **no non-prime attribute depends on a proper subset of any candidate key**.
+
+1NF treats each cell as one value of the intended kind. A **prime attribute** belongs to at least one candidate key; a **non-prime attribute** belongs to none. A dependency on only part of a candidate key is a **partial dependency**.
+:::
 
 A club records one signup per member–event pair:
 
@@ -195,7 +207,15 @@ Assume all values are atomic and required. The **only candidate key** is `(membe
 1. Which attributes are prime, and which are non-prime?
 2. Is `signup` in 2NF? Identify a dependency and check it against the definition. How could you split the relation so that the member name is stored once per member? State the primary keys; no SQL is needed.
 
-### Step 3 — Check 3NF
+### Step 4 — Check 3NF
+
+::: {.callout-note}
+## Definition: Third normal form (3NF)
+
+A relation in 1NF is in **3NF** if, for every nontrivial functional dependency $X \to A$, **either $X$ is a superkey or $A$ is prime**.
+
+A **superkey** determines the entire row. The dependency is **nontrivial** when $A$ is not already part of $X$. Check a dependency with several attributes on the right one attribute at a time.
+:::
 
 A library stores:
 
