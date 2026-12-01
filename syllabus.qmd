@@ -78,7 +78,7 @@ No single textbook is required in this draft. Assigned readings will combine ins
 | Assignments | 50% | Individual assignments and labs: 30%; milestone-based group database project: 20% |
 | Midterm and final examinations | 40% | Midterm examination: 20%; cumulative final examination: 20% |
 
-The midterm is provisionally scheduled for **Friday, October 23, 2026**, during the regular class meeting. The final is provisionally scheduled for **Wednesday, December 9, 2026**; its exact time must match the registrar's final-exam schedule once the regular meeting time is known.
+The midterm is provisionally scheduled for **Friday, October 23, 2026**, during the regular class meeting. The final is scheduled for **Monday, December 7, 2026, from 1:10–3:10 PM**.
 
 ### Evaluation principles
 
@@ -120,7 +120,7 @@ Milestone instructions will identify both shared and individual responsibilities
 | 13: Nov 16-20 | Analytical systems and cross-engine comparison | DuckDB, Parquet, Polars, and data-movement tradeoffs | Cross-engine analysis |
 | 14: Nov 23-27 | Spatial foundations; travel day Nov 25 and Thanksgiving Nov 26-27 | Spatial types, CRS, and predicates | Spatial question |
 | 15: Nov 30-Dec 4 | Spatial joins, integration, and review | PostGIS indexes, design defense, and final review | Final system and memo |
-| Finals: Dec 7-11 | Cumulative final examination | Provisional exam Wednesday, December 9 | Final defense materials complete |
+| Finals: Dec 7-11 | Cumulative final examination | Monday, December 7, 1:10–3:10 PM | Final defense materials complete |
 
 See the [course schedule](schedule.qmd) for the week-by-week course map.
 

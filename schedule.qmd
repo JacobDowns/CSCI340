@@ -20,7 +20,7 @@ This schedule gives the approximate sequence of topics for Autumn 2026. Specific
 | November 26-27 | Thanksgiving holiday; UM closed |
 | Friday, December 4 | Last day of regular classes |
 | December 7-11 | Final examinations |
-| Wednesday, December 9 | Provisional final-exam date |
+| Monday, December 7 | Final examination, 1:10–3:10 PM |
 
 ## Week-by-week approximate schedule
 
@@ -113,4 +113,4 @@ Use PostgreSQL `EXPLAIN` to compare scans before and after adding an index, incl
 
 ## Final examination
 
-The cumulative final examination is worth 20% of the course grade. Its provisional date is **Wednesday, December 9, 2026**. The exact time must be aligned with the registrar's final-exam schedule after the regular meeting time is known.
+The cumulative final examination is worth 20% of the course grade. It is scheduled for **Monday, December 7, 2026, from 1:10–3:10 PM**.
