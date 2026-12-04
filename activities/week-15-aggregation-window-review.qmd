@@ -220,10 +220,10 @@ A **superkey** determines the entire row. The dependency is **nontrivial** when 
 A library stores:
 
 ```text
-book(book_id, publisher_id, publisher_name)
+book(book_id, book_name, publisher_id, publisher_name)
 ```
 
-Assume all values are atomic and required. The **only candidate key** is `book_id`. Each book has one publisher; many books may share a publisher. Each publisher ID determines one publisher name, but names need not be unique.
+Assume all values are atomic and required. The **only candidate key** is `book_id`. Each book ID determines one book name and one publisher; many books may share a publisher. Each publisher ID determines one publisher name. Book names and publisher names need not be unique.
 
 1. A classmate says, “The only candidate key has one attribute, so this table must be in 3NF.” Is the table in 2NF? Is it in 3NF? Explain the difference.
 2. Apply the 3NF definition to `publisher_id → publisher_name`: is the left side a superkey, or is the right side prime? How could you split the relation to store each publisher name once? State the primary keys and the foreign key; no SQL is needed.
